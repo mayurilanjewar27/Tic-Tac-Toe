@@ -10,6 +10,12 @@
       text-align: center;
       padding-top: 40px;
     }
+    
+    input {
+      padding: 6px;
+      margin: 5px;
+      font-size: 14px;
+    }
 
     .tic-tac-toe-container {
       display: grid;
@@ -51,6 +57,13 @@
 <body>
 
 <h1>Tic Tac Toe</h1>
+<div>
+  <input type="text" id="playerX" placeholder="Enter Player X Name">
+  <input type="text" id="playerO" placeholder="Enter Player O Name">
+  <br><br>
+  <button onclick="startGame()">Start Game</button>
+</div>
+
 <p id="text-current-player">Current Player: X</p>
 
 <div class="tic-tac-toe-container" id="board"></div>
@@ -60,6 +73,34 @@
 <script>
   let currentPlayer = 1; 
   const board = [-1,-1,-1,-1,-1,-1,-1,-1,-1];
+
+  let playerXName = "Player X";
+  let playerOName = "Player O";
+  let gameStarted = false;
+
+  function startGame() {
+  const xInput = document.getElementById("playerX").value;
+  const oInput = document.getElementById("playerO").value;
+
+  playerXName = xInput !== "" ? xInput : "Player X";
+  playerOName = oInput !== "" ? oInput : "Player O";
+
+  gameStarted = true;
+  resetGame();
+}
+function boxClicked(index) {
+  if (!gameStarted) {
+    alert("Please enter player names and start the game!");
+    return;
+  }
+
+  if (board[index] !== -1) return;
+
+  board[index] = currentPlayer;
+  currentPlayer = currentPlayer === 1 ? 0 : 1;
+  renderBoard();
+  checkWinner();
+}
 
   const boardElement = document.getElementById("board");
   const currentPlayerElement = document.getElementById("text-current-player");
